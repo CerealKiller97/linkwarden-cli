@@ -55,7 +55,7 @@ func TestRunTokenFlowSavesVerifiedToken(t *testing.T) {
 
 	prompttest.Use(t,
 		prompttest.Answer{Label: "Linkwarden URL", Value: srv.URL + "/"},
-		prompttest.Answer{Label: "How would you like to set up your account?", Value: "Access Token (Recommended)"},
+		prompttest.Answer{Label: "How would you like to set up your account?", Value: "Access Token"},
 		prompttest.Answer{Label: "Access token", Value: "  api-token \n"},
 	)
 
@@ -79,7 +79,7 @@ func TestRunPasswordFlowSavesSessionNotPassword(t *testing.T) {
 
 	prompttest.Use(t,
 		prompttest.Answer{Label: "Linkwarden URL", Value: srv.URL},
-		prompttest.Answer{Label: "How would you like to set up your account?", Value: "Email / Password"},
+		prompttest.Answer{Label: "How would you like to set up your account?", Value: "Username / Password"},
 		prompttest.Answer{Label: "Email or username", Value: " alice "},
 		prompttest.Answer{Label: "Password", Value: "hunter2"},
 	)
@@ -109,7 +109,7 @@ func TestRunPasswordFlowAgainSignsOutReplacedSession(t *testing.T) {
 	prompttest.Use(t,
 		prompttest.Answer{Label: "Overwrite it?", Value: "Yes"},
 		prompttest.Answer{Label: "Linkwarden URL"}, // Enter: keep the saved URL
-		prompttest.Answer{Label: "How would you like to set up your account?", Value: "Email / Password"},
+		prompttest.Answer{Label: "How would you like to set up your account?", Value: "Username / Password"},
 		prompttest.Answer{Label: "Email or username", Value: "alice"},
 		prompttest.Answer{Label: "Password", Value: "hunter2"},
 	)
@@ -132,7 +132,7 @@ func TestRunSameTokenAgainSignsNothingOut(t *testing.T) {
 	prompttest.Use(t,
 		prompttest.Answer{Label: "Overwrite it?", Value: "Yes"},
 		prompttest.Answer{Label: "Linkwarden URL"},
-		prompttest.Answer{Label: "How would you like to set up your account?", Value: "Access Token (Recommended)"},
+		prompttest.Answer{Label: "How would you like to set up your account?", Value: "Access Token"},
 		prompttest.Answer{Label: "Access token", Value: "api-token"},
 	)
 
@@ -154,7 +154,7 @@ func TestRunWrongPasswordKeepsExistingSession(t *testing.T) {
 	prompttest.Use(t,
 		prompttest.Answer{Label: "Overwrite it?", Value: "Yes"},
 		prompttest.Answer{Label: "Linkwarden URL"},
-		prompttest.Answer{Label: "How would you like to set up your account?", Value: "Email / Password"},
+		prompttest.Answer{Label: "How would you like to set up your account?", Value: "Username / Password"},
 		prompttest.Answer{Label: "Email or username", Value: "alice"},
 		prompttest.Answer{Label: "Password", Value: "wrong"},
 	)
@@ -172,7 +172,7 @@ func TestRunRejectedTokenSavesNothing(t *testing.T) {
 
 	prompttest.Use(t,
 		prompttest.Answer{Label: "Linkwarden URL", Value: srv.URL},
-		prompttest.Answer{Label: "How would you like to set up your account?", Value: "Access Token (Recommended)"},
+		prompttest.Answer{Label: "How would you like to set up your account?", Value: "Access Token"},
 		prompttest.Answer{Label: "Access token", Value: "not-the-token"},
 	)
 
@@ -191,7 +191,7 @@ func TestRunWrongPasswordSavesNothing(t *testing.T) {
 
 	prompttest.Use(t,
 		prompttest.Answer{Label: "Linkwarden URL", Value: srv.URL},
-		prompttest.Answer{Label: "How would you like to set up your account?", Value: "Email / Password"},
+		prompttest.Answer{Label: "How would you like to set up your account?", Value: "Username / Password"},
 		prompttest.Answer{Label: "Email or username", Value: "alice"},
 		prompttest.Answer{Label: "Password", Value: "wrong"},
 	)
@@ -229,7 +229,7 @@ func TestRunOverwriteOffersSavedURLAsDefault(t *testing.T) {
 	prompttest.Use(t,
 		prompttest.Answer{Label: "Overwrite it?", Value: "Yes"},
 		prompttest.Answer{Label: "Linkwarden URL"}, // Enter: keep the saved URL
-		prompttest.Answer{Label: "How would you like to set up your account?", Value: "Access Token (Recommended)"},
+		prompttest.Answer{Label: "How would you like to set up your account?", Value: "Access Token"},
 		prompttest.Answer{Label: "Access token", Value: "api-token"},
 	)
 
@@ -244,7 +244,23 @@ func TestRunContinuesWhenBrowserCannotOpen(t *testing.T) {
 
 	prompttest.Use(t,
 		prompttest.Answer{Label: "Linkwarden URL", Value: srv.URL},
-		prompttest.Answer{Label: "How would you like to set up your account?", Value: "Access Token (Recommended)"},
+		prompttest.Answer{Label: "How would you like to set up your account?", Value: "Access Token"},
+		prompttest.Answer{Label: "Access token", Value: "api-token"},
+	)
+
+	assert.NoError(runInit(t))
+	assert.Equal("api-token", savedConfig(t).Token)
+}
+
+func TestRunGoesStraightToTokenWhenPasswordSignInIsOff(t *testing.T) {
+	assert := require.New(t)
+	srv := fakeLinkwarden(t, "session-jwt", "api-token")
+	srv.passwordSignInOff.Store(true)
+	isolateInit(t, nil)
+
+	// No answer for the sign-in menu: with one option left it must not be asked.
+	prompttest.Use(t,
+		prompttest.Answer{Label: "Linkwarden URL", Value: srv.URL},
 		prompttest.Answer{Label: "Access token", Value: "api-token"},
 	)
 

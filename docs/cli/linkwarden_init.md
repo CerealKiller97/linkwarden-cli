@@ -4,7 +4,7 @@ Set up the CLI with your Linkwarden account
 
 ### Synopsis
 
-Walks you through signing in to your Linkwarden instance, with an access token (recommended), your email and password, or a provider such as Google or Apple, and saves the result to the CLI's config file.
+Walks you through signing in to your Linkwarden instance with your username and password or an access token, and saves the result to the CLI's config file.
 
 ```bash
 linkwarden init [flags]

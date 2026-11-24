@@ -23,9 +23,9 @@ import (
 // root command doesn't demand LINKWARDEN_TOKEN before it.
 const SkipAuthAnnotation = "linkwarden/skip-auth"
 
-// cliTokenName names the session the Email / Password option signs in with, as
-// listed under Settings → Access Tokens, and is the name suggested for a token
-// the user creates there.
+// cliTokenName names the session the Username / Password option signs in with,
+// as listed under Settings → Access Tokens, and is the name suggested for a
+// token the user creates there.
 const cliTokenName = "linkwarden-cli"
 
 // signOutTimeout bounds signing out a replaced session, so an unreachable old
@@ -34,45 +34,28 @@ const signOutTimeout = 5 * time.Second
 
 // signInMethod is one entry in the "How would you like to set up your account?" menu.
 type signInMethod struct {
-	Label string
-	// Provider is the SSO provider's display name (e.g. "Google"); empty for the
-	// access token and email/password methods.
-	Provider string
+	Label    string
 	Password bool
 }
 
 var (
-	methodToken    = signInMethod{Label: "Access Token (Recommended)"}
-	methodPassword = signInMethod{Label: "Email / Password", Password: true}
+	methodPassword = signInMethod{Label: "Username / Password", Password: true}
+	methodToken    = signInMethod{Label: "Access Token"}
 )
 
-// signInMethods builds the menu from the instance's login config: the access
-// token option always, email/password unless the instance disabled it, and one
-// "Sign in with <provider>" entry per SSO button (Google, Apple, ...). Without a
-// config (the instance couldn't be asked), it offers the first two.
+// signInMethods builds the menu: username/password, unless the instance's login
+// config says it turned password sign-in off, then the access token. Accounts
+// that sign in with Google, Apple or another provider use the access token
+// option, creating the token in the browser. Without a config (the instance
+// couldn't be asked), both are offered.
 func signInMethods(cfg *linkwarden.LoginConfig) []signInMethod {
-	methods := []signInMethod{methodToken}
+	var methods []signInMethod
 
-	if cfg == nil {
-		return append(methods, methodPassword)
-	}
-
-	if cfg.CredentialsEnabled == nil || !strings.EqualFold(*cfg.CredentialsEnabled, "false") {
+	if cfg == nil || cfg.CredentialsEnabled == nil || !strings.EqualFold(*cfg.CredentialsEnabled, "false") {
 		methods = append(methods, methodPassword)
 	}
 
-	for _, b := range cfg.ButtonAuths {
-		name := strings.TrimSpace(b.Name)
-		if name == "" {
-			name = b.Method
-		}
-		if name == "" {
-			continue
-		}
-		methods = append(methods, signInMethod{Label: "Sign in with " + name, Provider: name})
-	}
-
-	return methods
+	return append(methods, methodToken)
 }
 
 // openBrowser opens a URL in the user's browser; a variable so tests don't.
@@ -87,9 +70,8 @@ func Command(app *app.App) *cobra.Command {
 	return &cobra.Command{
 		Use:   "init",
 		Short: "Set up the CLI with your Linkwarden account",
-		Long: "Walks you through signing in to your Linkwarden instance, with an access token " +
-			"(recommended), your email and password, or a provider such as Google or Apple, " +
-			"and saves the result to the CLI's config file.",
+		Long: "Walks you through signing in to your Linkwarden instance with your username and " +
+			"password or an access token, and saves the result to the CLI's config file.",
 		Example: `  # Sign in (run it again any time to switch accounts or instances)
   linkwarden init`,
 		Args:        cobra.NoArgs,
@@ -141,23 +123,16 @@ func run(app *app.App, cmd *cobra.Command, _ []string) error {
 		loginCfg = nil
 	}
 
-	methods := signInMethods(loginCfg)
-	labels := make([]string, len(methods))
-	for i, m := range methods {
-		labels[i] = m.Label
-	}
-
-	idx, _, err := utils.Select(app, "How would you like to set up your account?", labels)
+	method, err := pickSignInMethod(app, signInMethods(loginCfg))
 	if err != nil {
 		return err
 	}
 
 	var token string
-	switch method := methods[idx]; {
-	case method.Password:
+	if method.Password {
 		token, err = passwordFlow(ctx, app, instanceURL)
-	default:
-		token, err = tokenFlow(app, instanceURL, method.Provider)
+	} else {
+		token, err = tokenFlow(app, instanceURL)
 	}
 	if err != nil {
 		return err
@@ -183,18 +158,37 @@ func run(app *app.App, cmd *cobra.Command, _ []string) error {
 	return nil
 }
 
+// pickSignInMethod asks which sign-in method to use, or skips the question when
+// there's only one, as on an instance with password sign-in turned off.
+func pickSignInMethod(app *app.App, methods []signInMethod) (signInMethod, error) {
+	if len(methods) == 1 {
+		return methods[0], nil
+	}
+
+	labels := make([]string, len(methods))
+	for i, m := range methods {
+		labels[i] = m.Label
+	}
+
+	idx, _, err := utils.Select(app, "How would you like to set up your account?", labels)
+	if err != nil {
+		return signInMethod{}, err
+	}
+
+	return methods[idx], nil
+}
+
 // tokenFlow explains how to create an access token, opens the right settings
-// page in the browser and asks the user to paste the token.
-//
-// provider, when set (e.g. "Google"), is the SSO provider the user signs in with
-// first. Linkwarden's Google/Apple/... sign-in is an OAuth redirect that only
-// ends in a browser session cookie, so the CLI can't receive a token from it
-// directly; instead the user signs in in the browser and creates a token there.
-func tokenFlow(app *app.App, instanceURL string, provider string) (string, error) {
+// page in the browser and asks the user to paste the token. It's also the way in
+// for accounts that sign in with Google, Apple or another provider: that sign-in
+// is an OAuth redirect that only ends in a browser session cookie, so the CLI
+// can't receive a token from it; the user signs in in the browser and creates a
+// token there instead.
+func tokenFlow(app *app.App, instanceURL string) (string, error) {
 	pageURL := accessTokensURL(instanceURL)
 
 	fmt.Println()
-	for _, line := range tokenSteps(pageURL, provider, utils.ColorEnabled()) {
+	for _, line := range tokenSteps(pageURL, utils.ColorEnabled()) {
 		fmt.Println(line)
 	}
 	fmt.Println()
@@ -211,9 +205,8 @@ func tokenFlow(app *app.App, instanceURL string, provider string) (string, error
 	return strings.TrimSpace(token), nil
 }
 
-// tokenSteps is the numbered how-to tokenFlow prints, with an extra sign-in
-// step for an SSO provider.
-func tokenSteps(pageURL string, provider string, colorOn bool) []string {
+// tokenSteps is the numbered how-to tokenFlow prints.
+func tokenSteps(pageURL string, colorOn bool) []string {
 	step := stepStyle
 	link := linkStyle
 	c := func(style lipgloss.Style, s string) string {
@@ -223,28 +216,14 @@ func tokenSteps(pageURL string, provider string, colorOn bool) []string {
 		return style.Render(s)
 	}
 
-	var steps []string
-	if provider == "" {
-		steps = append(steps, fmt.Sprintf("Open %s (opening it in your browser now)", c(link, pageURL)))
-	} else {
-		steps = append(steps,
-			fmt.Sprintf("Your browser is opening %s", c(link, pageURL)),
-			fmt.Sprintf("Click %s and finish signing in. If you land on the dashboard, "+
-				"go to Settings → Access Tokens", c(link, "Sign in with "+provider)),
-		)
-	}
-	steps = append(steps,
+	steps := []string{
+		fmt.Sprintf("Open %s (opening it in your browser now)", c(link, pageURL)),
 		fmt.Sprintf("Click %s", c(link, "New Access Token")),
 		fmt.Sprintf("Name it (e.g. %q), choose an expiry and click %s", cliTokenName, c(link, "Create Access Token")),
 		"Copy the token and paste it below. It's only shown once.",
-	)
-
-	heading := "Create a Personal Access Token in Linkwarden:"
-	if provider != "" {
-		heading = fmt.Sprintf("Sign in with %s in your browser, then create an access token for the CLI:", provider)
 	}
 
-	lines := []string{c(step, heading)}
+	lines := []string{c(step, "Create a Personal Access Token in Linkwarden:")}
 	for i, s := range steps {
 		lines = append(lines, fmt.Sprintf("%s %s", c(step, fmt.Sprintf("%d.", i+1)), s))
 	}

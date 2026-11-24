@@ -8,6 +8,7 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 
 	"github.com/CerealKiller97/linkwarden-go-sdk"
@@ -21,6 +22,10 @@ type fakeServer struct {
 
 	mu        sync.Mutex
 	signedOut []string
+
+	// passwordSignInOff makes /api/v1/logins report password sign-in turned
+	// off. Otherwise the route 404s, like an older instance.
+	passwordSignInOff atomic.Bool
 }
 
 // SignedOut returns the Bearer tokens DELETE /api/v1/session was called with.
@@ -47,6 +52,16 @@ func fakeLinkwarden(t *testing.T, sessionToken string, apiToken string) *fakeSer
 	fake := &fakeServer{}
 
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /api/v1/logins", func(w http.ResponseWriter, r *http.Request) {
+		if !fake.passwordSignInOff.Load() {
+			http.NotFound(w, r)
+			return
+		}
+		respond(w, http.StatusOK, map[string]any{
+			"credentialsEnabled": "false",
+			"buttonAuths":        []map[string]string{{"method": "google", "name": "Google"}},
+		})
+	})
 	mux.HandleFunc("POST /api/v1/session", func(w http.ResponseWriter, r *http.Request) {
 		var req struct{ Username, Password, SessionName string }
 		_ = json.NewDecoder(r.Body).Decode(&req)
@@ -147,47 +162,35 @@ func labelsOf(methods []signInMethod) []string {
 func TestSignInMethods(t *testing.T) {
 	assert := require.New(t)
 	str := func(s string) *string { return &s }
+	both := []string{"Username / Password", "Access Token"}
 
-	// Instance couldn't be asked: token and email/password only.
-	assert.Equal([]string{"Access Token (Recommended)", "Email / Password"}, labelsOf(signInMethods(nil)))
+	// Instance couldn't be asked: both, username/password first.
+	assert.Equal(both, labelsOf(signInMethods(nil)))
+	assert.True(signInMethods(nil)[0].Password)
 
-	// SSO providers are appended after the built-in methods.
-	methods := signInMethods(&linkwarden.LoginConfig{
+	// SSO providers get no entries of their own: those accounts use a token.
+	assert.Equal(both, labelsOf(signInMethods(&linkwarden.LoginConfig{
 		CredentialsEnabled: str("true"),
 		ButtonAuths: []linkwarden.ButtonAuth{
 			{Method: "google", Name: "Google"},
 			{Method: "apple", Name: "Apple"},
-			{Method: "keycloak"}, // no display name: falls back to the method
-			{},                   // nothing to show: skipped
 		},
-	})
-	assert.Equal([]string{
-		"Access Token (Recommended)", "Email / Password",
-		"Sign in with Google", "Sign in with Apple", "Sign in with keycloak",
-	}, labelsOf(methods))
-	assert.Equal("Google", methods[2].Provider)
-	assert.True(methods[1].Password)
+	})))
 
-	// Email/password hidden when the instance disabled it.
-	methods = signInMethods(&linkwarden.LoginConfig{
+	// Username/password hidden when the instance turned it off.
+	assert.Equal([]string{"Access Token"}, labelsOf(signInMethods(&linkwarden.LoginConfig{
 		CredentialsEnabled: str("false"),
 		ButtonAuths:        []linkwarden.ButtonAuth{{Method: "apple", Name: "Apple"}},
-	})
-	assert.Equal([]string{"Access Token (Recommended)", "Sign in with Apple"}, labelsOf(methods))
+	})))
 }
 
 func TestTokenSteps(t *testing.T) {
 	assert := require.New(t)
 	page := "https://links.example.com/settings/access-tokens"
 
-	plain := tokenSteps(page, "", false)
-	assert.Len(plain, 5) // heading + 4 steps
-	assert.Contains(plain[1], page)
-
-	sso := tokenSteps(page, "Apple", false)
-	assert.Len(sso, 6) // extra sign-in step
-	assert.Contains(sso[0], "Sign in with Apple")
-	assert.Contains(sso[2], "Sign in with Apple")
+	steps := tokenSteps(page, false)
+	assert.Len(steps, 5) // heading + 4 steps
+	assert.Contains(steps[1], page)
 }
 
 func TestBanner(t *testing.T) {
