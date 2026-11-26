@@ -1,9 +1,9 @@
 package rss
 
 import (
-	"github.com/CerealKiller97/linkwarden-cli/internal/utils"
-	"github.com/CerealKiller97/linkwarden-cli/pkg/app"
 	"github.com/CerealKiller97/linkwarden-go-sdk"
+	"github.com/linkwarden/cli/internal/utils"
+	"github.com/linkwarden/cli/pkg/app"
 )
 
 // colRSSURL is the URL column of the RSS table.

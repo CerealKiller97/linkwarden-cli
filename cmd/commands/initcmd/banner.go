@@ -5,7 +5,7 @@ import (
 	"strings"
 
 	"charm.land/lipgloss/v2"
-	"github.com/CerealKiller97/linkwarden-cli/pkg/tui"
+	"github.com/linkwarden/cli/pkg/tui"
 )
 
 // logo is Linkwarden's lightning-bolt mark, drawn with box-drawing characters.

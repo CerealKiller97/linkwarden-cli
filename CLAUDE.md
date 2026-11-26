@@ -2,7 +2,7 @@
 
 ## Pull requests come with a linked issue
 
-Every pull request you open in this repo (`CerealKiller97/linkwarden-cli`) must close a GitHub issue.
+Every pull request you open in this repo (`linkwarden/cli`) must close a GitHub issue.
 
 1. **Find or create the issue before you open the PR.**
    - If an open issue already describes the change, reuse it. Look with `gh issue list --search "<keywords>"`.

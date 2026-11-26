@@ -3,8 +3,8 @@ package testutils_test
 import (
 	"testing"
 
-	"github.com/CerealKiller97/linkwarden-cli/pkg/app"
-	"github.com/CerealKiller97/linkwarden-cli/pkg/testutils"
+	"github.com/linkwarden/cli/pkg/app"
+	"github.com/linkwarden/cli/pkg/testutils"
 	"github.com/stretchr/testify/require"
 )
 

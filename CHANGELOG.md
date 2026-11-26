@@ -42,5 +42,5 @@ with Linkwarden Cloud and self-hosted instances, on macOS and Linux (amd64 and a
   image `ghcr.io/linkwarden/linkwarden-cli`.
 - **completions:** Shell completions for bash, zsh and fish.
 
-[Unreleased]: https://github.com/CerealKiller97/linkwarden-cli/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/CerealKiller97/linkwarden-cli/releases/tag/v1.0.0
+[Unreleased]: https://github.com/linkwarden/cli/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/linkwarden/cli/releases/tag/v1.0.0

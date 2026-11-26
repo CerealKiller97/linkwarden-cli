@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CerealKiller97/linkwarden-cli/internal/utils"
-	"github.com/CerealKiller97/linkwarden-cli/pkg/tui"
+	"github.com/linkwarden/cli/internal/utils"
+	"github.com/linkwarden/cli/pkg/tui"
 )
 
 // Answer is the reply to one prompt. Label must appear in the prompt's label,

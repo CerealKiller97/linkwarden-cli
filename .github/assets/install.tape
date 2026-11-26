@@ -34,7 +34,7 @@ Sleep 500ms
 Show
 
 Sleep 500ms
-Type "curl -fsSL https://raw.githubusercontent.com/CerealKiller97/linkwarden-cli/main/install.sh | bash"
+Type "curl -fsSL https://raw.githubusercontent.com/linkwarden/cli/main/install.sh | bash"
 Sleep 800ms
 Enter
 

@@ -5,7 +5,7 @@ Thanks for helping out! Changes come in through a fork and a pull request. Every
 
 ## 1. Start with an issue
 
-Every pull request closes an issue. Find one in [issues](https://github.com/CerealKiller97/linkwarden-cli/issues) or
+Every pull request closes an issue. Find one in [issues](https://github.com/linkwarden/cli/issues) or
 open a new one. Security problems go through [SECURITY.md](.github/SECURITY.md), never a public issue.
 
 ## 2. Fork and set up
@@ -13,7 +13,7 @@ open a new one. Security problems go through [SECURITY.md](.github/SECURITY.md),
 You need Go 1.27+.
 
 ```bash
-gh repo fork CerealKiller97/linkwarden-cli --clone   # or fork on GitHub and git clone your fork
+gh repo fork linkwarden/cli --clone   # or fork on GitHub and git clone your fork
 cd linkwarden-cli
 git config core.hooksPath .githooks                  # keeps docs/cli/ in sync on commit
 go test ./...

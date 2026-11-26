@@ -7,15 +7,15 @@
 Save, find, organize, archive and back up links on Linkwarden Cloud or your own instance.<br>
 Friendly pickers when you're at the keyboard, clean JSON and fail-fast errors when a script is.
 
-[![test](https://github.com/CerealKiller97/linkwarden-cli/actions/workflows/test.yml/badge.svg)](https://github.com/CerealKiller97/linkwarden-cli/actions/workflows/test.yml)
-[![lint](https://github.com/CerealKiller97/linkwarden-cli/actions/workflows/lint.yml/badge.svg)](https://github.com/CerealKiller97/linkwarden-cli/actions/workflows/lint.yml)
-[![gosec](https://github.com/CerealKiller97/linkwarden-cli/actions/workflows/gosec.yml/badge.svg)](https://github.com/CerealKiller97/linkwarden-cli/actions/workflows/gosec.yml)
-[![govulncheck](https://github.com/CerealKiller97/linkwarden-cli/actions/workflows/govulncheck.yml/badge.svg)](https://github.com/CerealKiller97/linkwarden-cli/actions/workflows/govulncheck.yml)
+[![test](https://github.com/linkwarden/cli/actions/workflows/test.yml/badge.svg)](https://github.com/linkwarden/cli/actions/workflows/test.yml)
+[![lint](https://github.com/linkwarden/cli/actions/workflows/lint.yml/badge.svg)](https://github.com/linkwarden/cli/actions/workflows/lint.yml)
+[![gosec](https://github.com/linkwarden/cli/actions/workflows/gosec.yml/badge.svg)](https://github.com/linkwarden/cli/actions/workflows/gosec.yml)
+[![govulncheck](https://github.com/linkwarden/cli/actions/workflows/govulncheck.yml/badge.svg)](https://github.com/linkwarden/cli/actions/workflows/govulncheck.yml)
 <br>
-[![Latest release](https://img.shields.io/github/v/release/CerealKiller97/linkwarden-cli?logo=github)](https://github.com/CerealKiller97/linkwarden-cli/releases/latest)
-[![Go Version](https://img.shields.io/github/go-mod/go-version/CerealKiller97/linkwarden-cli?logo=go&logoColor=white)](go.mod)
+[![Latest release](https://img.shields.io/github/v/release/linkwarden/cli?logo=github)](https://github.com/linkwarden/cli/releases/latest)
+[![Go Version](https://img.shields.io/github/go-mod/go-version/linkwarden/cli?logo=go&logoColor=white)](go.mod)
 [![Go Reference](https://pkg.go.dev/badge/github.com/CerealKiller97/linkwarden-go-sdk.svg)](https://pkg.go.dev/github.com/CerealKiller97/linkwarden-go-sdk)
-[![Go Report Card](https://goreportcard.com/badge/github.com/CerealKiller97/linkwarden-cli)](https://goreportcard.com/report/github.com/CerealKiller97/linkwarden-cli)
+[![Go Report Card](https://goreportcard.com/badge/github.com/linkwarden/cli)](https://goreportcard.com/report/github.com/linkwarden/cli)
 [![Official Linkwarden CLI](https://img.shields.io/badge/linkwarden-official%20CLI-8b5cf6)](#official-cli)
 
 [Install](#installation) · [Get started](#getting-started) · [Two modes](#two-modes-interactive-and-scripted) · [Examples](#examples) · [Commands](#command-reference) · [Go SDK](#go-sdk)
@@ -28,7 +28,7 @@ Friendly pickers when you're at the keyboard, clean JSON and fail-fast errors wh
 > <a id="official-cli"></a>**The official Linkwarden CLI.** linkwarden-cli is the official command-line client for
 > [Linkwarden](https://linkwarden.app), endorsed by the Linkwarden team and actively maintained here. It works with both
 > Linkwarden Cloud and self-hosted instances. Bugs, questions and feature requests go to
-> [this repository's issues](https://github.com/CerealKiller97/linkwarden-cli/issues).
+> [this repository's issues](https://github.com/linkwarden/cli/issues).
 
 ## Features
 
@@ -40,7 +40,7 @@ Friendly pickers when you're at the keyboard, clean JSON and fail-fast errors wh
 - **Archives and backups:** download PDF, screenshot or HTML snapshots, and export your whole library.
 - **Easy migration:** bring links over from browser bookmarks, Pocket, Wallabag, Omnivore or another Linkwarden.
 - **Shell completion** for bash, zsh and fish, including flag values such as `--format` and `--sort`.
-- **A typed Go SDK** behind every command, [`linkwarden-go-sdk`](https://github.com/CerealKiller97/linkwarden-go-sdk),
+- **A typed Go SDK** behind every command, [`linkwarden-go-sdk`](https://github.com/linkwarden/linkwarden-go-sdk),
   that you can use in your own tools.
 
 ## Installation
@@ -48,7 +48,7 @@ Friendly pickers when you're at the keyboard, clean JSON and fail-fast errors wh
 Install script for **macOS and Linux** (x86_64 and ARM64). It sets up tab completions too:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/CerealKiller97/linkwarden-cli/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/linkwarden/cli/main/install.sh | bash
 ```
 
 <p align="center">
@@ -83,14 +83,14 @@ Docker or a prebuilt binary.
 <summary><b>Prebuilt binary or from source</b></summary>
 
 **Prebuilt binary:** grab the archive for your OS and CPU from
-[Releases](https://github.com/CerealKiller97/linkwarden-cli/releases/latest):
+[Releases](https://github.com/linkwarden/cli/releases/latest):
 
 ```bash
 # macOS on Apple Silicon. Swap darwin_arm64 for linux_amd64, linux_arm64 or darwin_amd64.
 # VERSION resolves to the latest release; set it yourself (e.g. VERSION=1.0.0) to pin one.
-VERSION=$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/CerealKiller97/linkwarden-cli/releases/latest)
+VERSION=$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/linkwarden/cli/releases/latest)
 VERSION=${VERSION##*/v}
-curl -sSL "https://github.com/CerealKiller97/linkwarden-cli/releases/download/v${VERSION}/linkwarden_${VERSION}_darwin_arm64.tar.gz" | tar -xz
+curl -sSL "https://github.com/linkwarden/cli/releases/download/v${VERSION}/linkwarden_${VERSION}_darwin_arm64.tar.gz" | tar -xz
 sudo mv "linkwarden_${VERSION}_darwin_arm64/linkwarden" /usr/local/bin/
 linkwarden --version
 ```
@@ -98,7 +98,7 @@ linkwarden --version
 **From source** (requires Go 1.27+):
 
 ```bash
-go install github.com/CerealKiller97/linkwarden-cli/cmd/linkwarden@latest
+go install github.com/linkwarden/cli/cmd/linkwarden@latest
 ```
 
 </details>
@@ -435,7 +435,7 @@ Every command and flag is documented in [`docs/cli/`](docs/cli/linkwarden.md), g
 
 ## Go SDK
 
-Every command goes through [`linkwarden-go-sdk`](https://github.com/CerealKiller97/linkwarden-go-sdk), a typed
+Every command goes through [`linkwarden-go-sdk`](https://github.com/linkwarden/linkwarden-go-sdk), a typed
 client for the Linkwarden API that lives in its own module:
 
 ```bash
@@ -622,6 +622,6 @@ The workflow uses these repository secrets:
 Built with [Cobra](https://github.com/spf13/cobra) · [Bubble Tea](https://github.com/charmbracelet/bubbletea) · [Bubbles](https://github.com/charmbracelet/bubbles) · [Lip Gloss](https://github.com/charmbracelet/lipgloss) · Demos recorded with [VHS](https://github.com/charmbracelet/vhs)
 
 The official CLI for Linkwarden.<br>
-Found a bug or missing a feature? [Open an issue](https://github.com/CerealKiller97/linkwarden-cli/issues/new), or [send a pull request](CONTRIBUTING.md).
+Found a bug or missing a feature? [Open an issue](https://github.com/linkwarden/cli/issues/new), or [send a pull request](CONTRIBUTING.md).
 
 </div>

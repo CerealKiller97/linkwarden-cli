@@ -1,9 +1,9 @@
 package links
 
 import (
-	"github.com/CerealKiller97/linkwarden-cli/cmd/commands/internal/tables"
-	"github.com/CerealKiller97/linkwarden-cli/pkg/app"
 	"github.com/CerealKiller97/linkwarden-go-sdk"
+	"github.com/linkwarden/cli/cmd/commands/internal/tables"
+	"github.com/linkwarden/cli/pkg/app"
 )
 
 func renderLinksTable(app *app.App, links []linkwarden.Link) {

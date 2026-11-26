@@ -3,8 +3,8 @@ package dashboard
 import (
 	"fmt"
 
-	"github.com/CerealKiller97/linkwarden-cli/internal/utils"
-	"github.com/CerealKiller97/linkwarden-cli/pkg/app"
+	"github.com/linkwarden/cli/internal/utils"
+	"github.com/linkwarden/cli/pkg/app"
 	"github.com/spf13/cobra"
 )
 

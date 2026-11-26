@@ -6,7 +6,7 @@ import (
 	"io"
 	"reflect"
 
-	"github.com/CerealKiller97/linkwarden-cli/pkg/app"
+	"github.com/linkwarden/cli/pkg/app"
 )
 
 // OutputMode is how commands print their results; see app.OutputMode.

@@ -7,7 +7,7 @@ package testutils
 import (
 	"bytes"
 
-	"github.com/CerealKiller97/linkwarden-cli/pkg/app"
+	"github.com/linkwarden/cli/pkg/app"
 )
 
 // Token is the API token every test App carries.

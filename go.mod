@@ -1,4 +1,4 @@
-module github.com/CerealKiller97/linkwarden-cli
+module github.com/linkwarden/cli
 
 go 1.27
 

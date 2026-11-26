@@ -8,10 +8,10 @@ body:
         Thanks for taking the time to report a bug!
 
         **Security problems don't belong here.** Please report them privately as described in the
-        [security policy](https://github.com/CerealKiller97/linkwarden-cli/security/policy).
+        [security policy](https://github.com/linkwarden/cli/security/policy).
 
         Before you open a new issue, please check that it hasn't
-        [already been reported](https://github.com/CerealKiller97/linkwarden-cli/issues?q=is%3Aissue).
+        [already been reported](https://github.com/linkwarden/cli/issues?q=is%3Aissue).
 
   - type: textarea
     id: description
