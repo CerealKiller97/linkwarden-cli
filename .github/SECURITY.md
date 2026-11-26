@@ -3,7 +3,7 @@
 ## Supported versions
 
 Only the latest release of linkwarden-cli receives security fixes. Please upgrade to the
-[newest release](https://github.com/CerealKiller97/linkwarden-cli/releases/latest) before reporting.
+[newest release](https://github.com/linkwarden/cli/releases/latest) before reporting.
 
 | Version          | Supported |
 | ---------------- | --------- |
@@ -17,7 +17,7 @@ Only the latest release of linkwarden-cli receives security fixes. Please upgrad
 Report vulnerabilities privately in one of two ways:
 
 - Through GitHub's
-  [private vulnerability reporting](https://github.com/CerealKiller97/linkwarden-cli/security/advisories/new).
+  [private vulnerability reporting](https://github.com/linkwarden/cli/security/advisories/new).
 - By email to [stefan@stefanbogdanovic.dev](mailto:stefan@stefanbogdanovic.dev?subject=Linkwarden%20CLI%20Vulnerability),
   with the subject **Linkwarden CLI Vulnerability**.
 

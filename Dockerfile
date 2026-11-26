@@ -18,16 +18,17 @@ COPY . .
 
 ARG VERSION=dev
 RUN go build -trimpath \
-    -ldflags "-s -w -X github.com/CerealKiller97/linkwarden-cli/cmd.version=${VERSION}" \
+    -ldflags "-s -w -X github.com/linkwarden/cli/cmd.version=${VERSION}" \
     -o /out/linkwarden ./cmd/linkwarden
 
 # distroless/static ships CA certificates for HTTPS to Linkwarden, and runs as a non-root user.
 FROM gcr.io/distroless/static-debian13:nonroot AS prepare-production
 
-LABEL org.opencontainers.image.source="https://github.com/CerealKiller97/linkwarden-cli"
+LABEL org.opencontainers.image.source="https://github.com/linkwarden/cli"
 LABEL org.opencontainers.image.title="linkwarden-cli"
 LABEL org.opencontainers.image.description="CLI for the Linkwarden bookmark manager"
 LABEL org.opencontainers.image.licenses="Apache-2.0"
+LABEL org.opencontainers.image.authors="Stefan Bogdanović (https://github.com/CerealKiller97)"
 
 ENTRYPOINT ["/usr/local/bin/linkwarden"]
 

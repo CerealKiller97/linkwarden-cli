@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thanks for the idea! Please check that it hasn't
-        [already been requested](https://github.com/CerealKiller97/linkwarden-cli/issues?q=is%3Aissue+label%3Aenhancement).
+        [already been requested](https://github.com/linkwarden/cli/issues?q=is%3Aissue+label%3Aenhancement).
 
   - type: textarea
     id: problem

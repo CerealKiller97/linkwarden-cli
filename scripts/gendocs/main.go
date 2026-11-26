@@ -13,7 +13,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/CerealKiller97/linkwarden-cli/cmd"
+	"github.com/linkwarden/cli/cmd"
 	"github.com/spf13/cobra"
 	"github.com/spf13/cobra/doc"
 )

@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/CerealKiller97/linkwarden-cli/internal/utils"
-	"github.com/CerealKiller97/linkwarden-cli/pkg/app"
+	"github.com/linkwarden/cli/internal/utils"
+	"github.com/linkwarden/cli/pkg/app"
 	"github.com/rs/zerolog/log"
 	"github.com/spf13/cobra"
 )

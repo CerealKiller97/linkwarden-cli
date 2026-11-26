@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/CerealKiller97/linkwarden-cli/pkg/app"
-	"github.com/CerealKiller97/linkwarden-cli/pkg/tui"
 	"github.com/charmbracelet/x/term"
+	"github.com/linkwarden/cli/pkg/app"
+	"github.com/linkwarden/cli/pkg/tui"
 	"github.com/mattn/go-isatty"
 	"github.com/rs/zerolog/log"
 )

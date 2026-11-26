@@ -3,7 +3,7 @@ package utils
 import (
 	"os"
 
-	"github.com/CerealKiller97/linkwarden-cli/pkg/tui"
+	"github.com/linkwarden/cli/pkg/tui"
 	"github.com/mattn/go-isatty"
 )
 

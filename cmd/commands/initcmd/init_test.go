@@ -10,8 +10,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/CerealKiller97/linkwarden-cli/internal/utils"
 	"github.com/CerealKiller97/linkwarden-go-sdk"
+	"github.com/linkwarden/cli/internal/utils"
 	"github.com/stretchr/testify/require"
 )
 

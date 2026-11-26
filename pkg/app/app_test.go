@@ -5,7 +5,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/CerealKiller97/linkwarden-cli/pkg/app"
+	"github.com/linkwarden/cli/pkg/app"
 	"github.com/stretchr/testify/require"
 )
 

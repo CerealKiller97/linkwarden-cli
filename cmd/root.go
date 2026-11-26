@@ -8,22 +8,22 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/CerealKiller97/linkwarden-cli/cmd/commands/archives"
-	"github.com/CerealKiller97/linkwarden-cli/cmd/commands/collections"
-	"github.com/CerealKiller97/linkwarden-cli/cmd/commands/config"
-	"github.com/CerealKiller97/linkwarden-cli/cmd/commands/dashboard"
-	"github.com/CerealKiller97/linkwarden-cli/cmd/commands/favicon"
-	"github.com/CerealKiller97/linkwarden-cli/cmd/commands/highlights"
-	"github.com/CerealKiller97/linkwarden-cli/cmd/commands/initcmd"
-	"github.com/CerealKiller97/linkwarden-cli/cmd/commands/links"
-	"github.com/CerealKiller97/linkwarden-cli/cmd/commands/migrations"
-	"github.com/CerealKiller97/linkwarden-cli/cmd/commands/rss"
-	"github.com/CerealKiller97/linkwarden-cli/cmd/commands/search"
-	"github.com/CerealKiller97/linkwarden-cli/cmd/commands/tags"
-	"github.com/CerealKiller97/linkwarden-cli/cmd/commands/tokens"
-	"github.com/CerealKiller97/linkwarden-cli/internal/utils"
-	"github.com/CerealKiller97/linkwarden-cli/pkg/app"
-	"github.com/CerealKiller97/linkwarden-cli/pkg/tui"
+	"github.com/linkwarden/cli/cmd/commands/archives"
+	"github.com/linkwarden/cli/cmd/commands/collections"
+	"github.com/linkwarden/cli/cmd/commands/config"
+	"github.com/linkwarden/cli/cmd/commands/dashboard"
+	"github.com/linkwarden/cli/cmd/commands/favicon"
+	"github.com/linkwarden/cli/cmd/commands/highlights"
+	"github.com/linkwarden/cli/cmd/commands/initcmd"
+	"github.com/linkwarden/cli/cmd/commands/links"
+	"github.com/linkwarden/cli/cmd/commands/migrations"
+	"github.com/linkwarden/cli/cmd/commands/rss"
+	"github.com/linkwarden/cli/cmd/commands/search"
+	"github.com/linkwarden/cli/cmd/commands/tags"
+	"github.com/linkwarden/cli/cmd/commands/tokens"
+	"github.com/linkwarden/cli/internal/utils"
+	"github.com/linkwarden/cli/pkg/app"
+	"github.com/linkwarden/cli/pkg/tui"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 	"github.com/spf13/cobra"
@@ -166,7 +166,7 @@ func resolveCredentials(envToken string, envURL string, cfg utils.Config) (strin
 }
 
 // version is the released version, set at build time by GoReleaser (.goreleaser.yaml) via
-// -ldflags "-X github.com/CerealKiller97/linkwarden-cli/cmd.version=1.2.3".
+// -ldflags "-X github.com/linkwarden/cli/cmd.version=1.2.3".
 var version = "dev"
 
 func Root() *cobra.Command {

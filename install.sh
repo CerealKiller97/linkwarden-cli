@@ -10,8 +10,8 @@
 # offers to add it.
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/CerealKiller97/linkwarden-cli/main/install.sh | bash
-#   curl -fsSL https://raw.githubusercontent.com/CerealKiller97/linkwarden-cli/main/install.sh | bash -s -- --yes
+#   curl -fsSL https://raw.githubusercontent.com/linkwarden/cli/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/linkwarden/cli/main/install.sh | bash -s -- --yes
 #
 # Run with --help for the options.
 #
@@ -20,7 +20,7 @@
 
 set -euo pipefail
 
-readonly REPO="CerealKiller97/linkwarden-cli"
+readonly REPO="linkwarden/cli"
 readonly BIN="linkwarden"
 readonly STEPS=6
 readonly SYSTEM_BIN_DIR="/usr/local/bin"

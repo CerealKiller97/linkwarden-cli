@@ -1,6 +1,6 @@
 package utils
 
-import "github.com/CerealKiller97/linkwarden-cli/pkg/app"
+import "github.com/linkwarden/cli/pkg/app"
 
 // Prompter answers the CLI's single-question prompts; see app.Prompter.
 type Prompter = app.Prompter

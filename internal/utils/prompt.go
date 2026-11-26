@@ -5,8 +5,8 @@ import (
 	"os"
 	"sync"
 
-	"github.com/CerealKiller97/linkwarden-cli/pkg/app"
-	"github.com/CerealKiller97/linkwarden-cli/pkg/tui"
+	"github.com/linkwarden/cli/pkg/app"
+	"github.com/linkwarden/cli/pkg/tui"
 	"github.com/mattn/go-isatty"
 	"github.com/spf13/cobra"
 )

@@ -1,7 +1,7 @@
 package utils
 
 import (
-	"github.com/CerealKiller97/linkwarden-cli/pkg/app"
+	"github.com/linkwarden/cli/pkg/app"
 )
 
 // orLegacy returns the App the helpers in this package work with: app, or,

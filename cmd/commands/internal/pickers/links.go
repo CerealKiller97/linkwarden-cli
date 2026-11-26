@@ -7,9 +7,9 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/CerealKiller97/linkwarden-cli/internal/utils"
 	"github.com/CerealKiller97/linkwarden-go-sdk"
 	"github.com/charmbracelet/x/ansi"
+	"github.com/linkwarden/cli/internal/utils"
 )
 
 // Links fetches the link picker a page at a time, newest first, showing each

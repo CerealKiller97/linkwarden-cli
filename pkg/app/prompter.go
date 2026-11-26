@@ -1,6 +1,6 @@
 package app
 
-import "github.com/CerealKiller97/linkwarden-cli/pkg/tui"
+import "github.com/linkwarden/cli/pkg/tui"
 
 // Prompter answers the CLI's single-question prompts: Select, Input,
 // InputDefault and Password, and so Confirm too. The default one draws them in

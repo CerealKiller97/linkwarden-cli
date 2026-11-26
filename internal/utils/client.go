@@ -1,8 +1,8 @@
 package utils
 
 import (
-	"github.com/CerealKiller97/linkwarden-cli/pkg/app"
 	"github.com/CerealKiller97/linkwarden-go-sdk"
+	"github.com/linkwarden/cli/pkg/app"
 )
 
 // NewLinkwardenClient builds a Linkwarden API client from the instance URL and

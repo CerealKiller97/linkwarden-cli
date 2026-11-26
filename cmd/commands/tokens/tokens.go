@@ -1,7 +1,7 @@
 package tokens
 
 import (
-	"github.com/CerealKiller97/linkwarden-cli/pkg/app"
+	"github.com/linkwarden/cli/pkg/app"
 	"github.com/spf13/cobra"
 )
 
