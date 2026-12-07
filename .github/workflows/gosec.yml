@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Run gosec
-        uses: securego/gosec@244f1f6f4d1d0d14f89e79a73dab1219eabb5228 # v2.29.0 (image built with Go 1.27)
+        uses: securego/gosec@fefdb8b4578bf00a03535f246435ed4098ed45e8 # v2.29.0 (image built with Go 1.27)
         with:
           # G304/G703 flag file paths built from CLI flags or env vars (e.g.
           # --file/--output, XDG_STATE_HOME) as "path traversal" - reading/writing
